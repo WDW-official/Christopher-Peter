@@ -21,7 +21,7 @@ export function Footer() {
           <div className="footer-links grid text-sm text-slate-200">
             {[
               ['About Us', '/about-us'],
-              ['The Founder', '/the-founder'],
+              ['Meet Our Founder', '/about-us#founder'],
               ['Our Initiatives', '/our-programs'],
               ['Who We Serve', '/who-we-serve'],
               ['Gallery', '/gallery'],

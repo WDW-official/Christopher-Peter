@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { InitiativeCard } from '@/components/InitiativeCard';
 import { initiatives } from '@/lib/site';
-import { photos, archiveCredit } from '@/lib/media';
+import { photos } from '@/lib/media';
 export default function Home() {
   return (
     <>
@@ -122,13 +122,10 @@ export default function Home() {
           <figure>
             <img
               className="w-full rounded-xl bg-white object-contain"
-              src={photos.graduation2021}
-              alt="Billiri literacy and trade-test graduation groups, 2021"
+              src={photos.constructionTraining}
+              alt="Trainees in hard hats and safety vests gather for a hands-on construction lesson"
               loading="lazy"
             />
-            <figcaption className="mt-3 text-xs leading-5 text-slate-500">
-              {archiveCredit('2021')}
-            </figcaption>
           </figure>
           <div>
             <p className="eyebrow text-leaf">Rehabilitation & reintegration</p>

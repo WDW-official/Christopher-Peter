@@ -65,6 +65,8 @@ export const galleryCategories = [
   'Tiling & Decorative',
   'Workshops',
   'Solar',
+  'Founder',
+  'Outreach & Events',
   'Billiri Archive',
 ] as const;
 
@@ -76,13 +78,6 @@ export type GalleryItem = {
   credit?: string;
 };
 export const galleries: GalleryItem[] = [
-  {
-    title: 'Quantity Surveying · Equipment Presentation',
-    category: 'Training',
-    image: photos.surveying8,
-    caption:
-      'A uniformed presenter addresses participants beside a table of surveying equipment.',
-  },
   {
     title: 'Quantity Surveying · Tools and Equipment',
     category: 'Training',
@@ -100,9 +95,9 @@ export const galleries: GalleryItem[] = [
   {
     title: 'Quantity Surveying · Whiteboard Session',
     category: 'Training',
-    image: photos.surveying11,
+    image: photos.surveying8,
     caption:
-      'Two presenters stand beside a whiteboard during the quantity surveying training.',
+      'Instructors guide learners through the fundamentals of quantity surveying, introducing terminology and measurements used in construction.',
   },
   {
     title: 'Indoor Workshop · Classroom Learning',
@@ -112,30 +107,17 @@ export const galleries: GalleryItem[] = [
       'Participants sit together as a uniformed presenter leads an indoor session.',
   },
   {
-    title: 'Knitting · Machine Practice',
+    title: 'Knitting · Working with Yarn',
     category: 'Knitting',
     image: photos.knitting1,
     caption:
-      'Learners practise at a knitting machine with a uniformed officer observing.',
+      'Learners practise machine knitting, developing practical textile skills they can use to produce garments.',
   },
   {
-    title: 'Knitting · Working with Yarn',
-    category: 'Knitting',
-    image: photos.knitting2,
-    caption:
-      'A learner works at the knitting machine while others watch nearby.',
-  },
-  {
-    title: 'Tie-Dye · Finished Garments',
+    title: 'Tie-Dye · Finished Fabrics',
     category: 'Tie-Dye',
-    image: photos.tieDye4,
-    caption: 'Colourful patterned garments are displayed along a fence.',
-  },
-  {
-    title: 'Tie-Dye · Fabric Preparation',
-    category: 'Tie-Dye',
-    image: photos.tieDye8,
-    caption: 'Participants work with fabric spread out on the ground.',
+    image: photos.tieDye3,
+    caption: 'Participants display colourful hand-dyed garments.',
   },
   {
     title: 'Building Construction · Reading a Plan',
@@ -152,34 +134,16 @@ export const galleries: GalleryItem[] = [
   {
     title: 'Building Construction · Working on Site',
     category: 'Construction',
-    image: photos.construction3,
-    caption: 'Participants practise construction work around a block layout.',
-  },
-  {
-    title: 'Building Construction · Foundation Layout',
-    category: 'Construction',
-    image: photos.construction4,
-    caption:
-      'Learners and instructors gather beside a foundation layout marked out in blocks.',
-  },
-  {
-    title: 'Building Construction · Preparing the Ground',
-    category: 'Construction',
     image: photos.construction5,
-    caption: 'Learners use tools on the ground beside a block wall.',
-  },
-  {
-    title: 'Building Construction · Practical Teamwork',
-    category: 'Construction',
-    image: photos.construction6,
     caption:
-      'Learners work together around a foundation layout and string lines.',
+      'Learners practise setting out a foundation, using string lines and a spirit level to establish accurate measurements.',
   },
   {
     title: 'Building Construction · Group Practice',
     category: 'Construction',
-    image: photos.construction7,
-    caption: 'Participants gather around the construction practice area.',
+    image: photos.construction4,
+    caption:
+      'Participants gather around a block foundation layout to review their practical construction work.',
   },
   {
     title: 'Building Construction · Plans and Measurement',
@@ -191,16 +155,9 @@ export const galleries: GalleryItem[] = [
   {
     title: 'Tiling and Decorative Work · Opening Address',
     category: 'Tiling & Decorative',
-    image: photos.tiling1,
-    caption:
-      'A speaker addresses attendees at the construction skills training event.',
-  },
-  {
-    title: 'Tiling and Decorative Work · Guest Speaker',
-    category: 'Tiling & Decorative',
     image: photos.tiling2,
     caption:
-      'A guest speaker holds a microphone in front of the training banner.',
+      'A guest speaker addresses trainees at the tiling and decorative stonework programme, bringing vocational opportunity into focus.',
   },
   {
     title: 'Tiling and Decorative Work · Training Session',
@@ -214,14 +171,14 @@ export const galleries: GalleryItem[] = [
     category: 'Tiling & Decorative',
     image: photos.tiling4,
     caption:
-      'A uniformed speaker addresses attendees beside the construction training banner.',
+      'Controller Christopher Peter Jen addresses attendees at the tiling and decorative stonework training programme.',
   },
   {
     title: 'Tiling and Decorative Work · Presenter',
     category: 'Tiling & Decorative',
     image: photos.tiling5,
     caption:
-      'A uniformed presenter speaks into a microphone at the training event.',
+      'Controller Jen speaks to attendees at the tiling and decorative stonework programme.',
   },
   {
     title: 'Tiling and Decorative Work · Event Remarks',
@@ -241,28 +198,14 @@ export const galleries: GalleryItem[] = [
     category: 'Tiling & Decorative',
     image: photos.tiling8,
     caption:
-      'Uniformed representatives and attendees gather for a presentation at the event.',
-  },
-  {
-    title: 'Quantity Surveying · Classroom',
-    category: 'Training',
-    image: photos.surveying3,
-    caption:
-      'Participants in safety vests and hard hats gather for an outdoor classroom session.',
+      'Correctional Service officers and programme attendees come together to support vocational training, rehabilitation and reintegration.',
   },
   {
     title: 'Quantity Surveying · Terms and Measurement',
     category: 'Training',
-    image: photos.surveying6,
+    image: photos.surveying3,
     caption:
-      'A participant stands beside a whiteboard listing quantity surveying terms.',
-  },
-  {
-    title: 'Quantity Surveying · Group Learning',
-    category: 'Training',
-    image: photos.surveying2,
-    caption:
-      'Participants sit together during the quantity surveying training session.',
+      'Learners explore the terminology and measurements used to plan and carry out construction work.',
   },
   {
     title: 'Quantity Surveying · Opening Session',
@@ -284,31 +227,25 @@ export const galleries: GalleryItem[] = [
     caption: 'A presenter holds a microphone beside the session’s whiteboard.',
   },
   {
-    title: 'Quantity Surveying · Taking Notes',
+    title: 'Quantity Surveying · Training Participants',
     category: 'Training',
-    image: photos.surveying7,
-    caption: 'Participants write in notebooks during the training session.',
+    image: photos.surveying2,
+    caption:
+      'Participants in protective equipment follow a quantity surveying lesson, developing knowledge of construction planning and measurement.',
   },
   {
-    title: 'Tie-Dye',
+    title: 'Tie-Dye · Textile Design',
     category: 'Tie-Dye',
-    image: photos.tieDye,
+    image: photos.textileDesign,
     caption:
-      'Participants work beside patterned tie-dye fabric laid out on the ground.',
-  },
-  {
-    title: 'Tie-Dye · Finished Shirts',
-    category: 'Tie-Dye',
-    image: photos.tieDye3,
-    caption:
-      'Participants stand beside a row of brightly patterned tie-dye shirts displayed along a fence.',
+      'A participant displays hand-dyed fabric, highlighting the colours and patterns developed through textile training.',
   },
   {
     title: 'Solar Panels · Meter Demonstration',
     category: 'Solar',
-    image: photos.solar1,
+    image: photos.solarMeter,
     caption:
-      'A demonstrator holds a meter beside the connections on the back of a solar panel.',
+      'A clamp meter and the panel connections are shown during a practical demonstration of electrical readings.',
   },
   {
     title: 'Solar Panels · Panel and Connections',
@@ -320,23 +257,23 @@ export const galleries: GalleryItem[] = [
   {
     title: 'Solar Panels · Classroom Session',
     category: 'Solar',
-    image: photos.solar3,
+    image: photos.solarClassroom,
     caption:
-      'Participants sit at desks facing a presenter and whiteboard during the solar training session.',
+      'Learners attend an instructor-led session on solar technology, building foundational knowledge for practical skills development.',
   },
   {
     title: 'Solar Panels · Practical Demonstration',
     category: 'Solar',
-    image: photos.solar4,
+    image: photos.solarPractical,
     caption:
-      'Two presenters demonstrate the panel’s leads and meter at the front of the classroom.',
+      'Instructors demonstrate solar panel wiring and meter readings, helping learners understand how the equipment works.',
   },
   {
     title: 'Solar Panels · Taking Readings',
     category: 'Solar',
-    image: photos.solar5,
+    image: photos.solarReadings,
     caption:
-      'A demonstrator holds a meter and solar panel while explaining the equipment to the group.',
+      'A demonstrator uses a meter to take readings from a solar panel, introducing learners to the equipment used in solar training.',
   },
   {
     title: 'Indoor Workshop · Group Session',
@@ -348,16 +285,16 @@ export const galleries: GalleryItem[] = [
   {
     title: 'Indoor Workshop · Presentation',
     category: 'Workshops',
-    image: photos.workshop3,
+    image: photos.workshopPresentation,
     caption:
-      'A presenter leads an indoor session with participants seated close to the display.',
+      'An instructor leads a workshop session using visual examples and discussion to help participants develop practical understanding.',
   },
   {
-    title: 'Edition 1 · Cover and Profile',
-    category: 'Billiri Archive',
-    image: photos.edition1,
-    caption: 'The first newsletter’s cover and officer-in-charge profile.',
-    credit: archiveCredit('January 2018–January 2021'),
+    title: 'Founder · Controller Christopher Peter Jen',
+    category: 'Founder',
+    image: photos.founder,
+    caption:
+      'His correctional service experience informs the Foundation’s focus on rehabilitation, skills training and reintegration.',
   },
   {
     title: 'Literacy Graduates',
@@ -368,20 +305,11 @@ export const galleries: GalleryItem[] = [
     credit: archiveCredit('January 2018–January 2021'),
   },
   {
-    title: 'Learning and Staff Archive',
-    category: 'Billiri Archive',
-    image: photos.learningArchive,
+    title: 'Staff and Community Partners',
+    category: 'Outreach & Events',
+    image: photos.staffPartners,
     caption:
-      'A newsletter collage pairs classroom and trade activities with staff group photographs.',
-    credit: archiveCredit(),
-  },
-  {
-    title: 'Historical Training Register',
-    category: 'Billiri Archive',
-    image: photos.trainingRegister,
-    caption:
-      'An original newsletter table records training by trade and local government area. Its figures require reconciliation before use as impact totals.',
-    credit: archiveCredit(),
+      'Correctional Service officers and a Luchi Advocate Foundation representative gather during the sewing-machine handover programme.',
   },
   {
     title: 'Carpentry and Shoemaking',

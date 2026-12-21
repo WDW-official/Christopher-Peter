@@ -4,7 +4,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '/',
     '/about-us',
-    '/the-founder',
     '/our-programs',
     '/gallery',
     '/get-involved',

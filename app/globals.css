@@ -222,14 +222,14 @@ button:disabled {
   display: block;
 }
 .banner {
-  background:
-    linear-gradient(
+  --banner-overlay: linear-gradient(
       90deg,
       #01154a 0%,
       #01154a 44%,
       rgba(1, 21, 74, 0.7) 75%,
       rgba(1, 21, 74, 0.27)
-    ),
+    );
+  background: var(--banner-overlay),
     url('https://res.cloudinary.com/dzn1k1z8r/image/upload/v1794721916/Indoor_Workshop_2_fhq4oa.jpg')
       center/cover;
   min-height: 176px;
