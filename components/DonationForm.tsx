@@ -1,8 +1,20 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import {
+  ArrowRight,
+  ChevronDown,
+  LoaderCircle,
+  LockKeyhole,
+} from 'lucide-react';
+import { donationSchema } from '@/lib/donation';
 import { donationPurposes } from '@/lib/site';
 import { validPurpose } from '@/lib/support';
+
+function readDonation(form: HTMLFormElement) {
+  const fields = Object.fromEntries(new FormData(form));
+  return donationSchema.safeParse({ ...fields, amount: Number(fields.amount) });
+}
 
 type Props = {
   initialPurpose?: string;
@@ -13,22 +25,25 @@ export function DonationForm({
   onNavigate,
 }: Props) {
   const [purpose, setPurpose] = useState(validPurpose(initialPurpose));
+  const [valid, setValid] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
+    const result = readDonation(event.currentTarget);
+    if (!result.success) {
+      setValid(false);
+      return;
+    }
     setError('');
     setBusy(true);
-    const data = Object.fromEntries(
-      new FormData(event.currentTarget).entries(),
-    );
     try {
       const response = await fetch('/api/donations/initialize', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, amount: Number(data.amount), purpose }),
+        body: JSON.stringify(result.data),
       });
       const body = await response.json();
       if (!response.ok)
@@ -48,46 +63,79 @@ export function DonationForm({
   }
 
   return (
-    <form onSubmit={submit} aria-busy={busy} className="space-y-5">
-      <label className="block">
-        <span className="field-label">Donation amount (NGN) *</span>
-        <input
-          className="field"
-          name="amount"
-          type="number"
-          inputMode="numeric"
-          min="100"
-          max="100000000"
-          step="1"
-          required
-          placeholder="Enter amount in naira"
-          aria-describedby="donation-amount-help"
-        />
-        <span
-          id="donation-amount-help"
-          className="mt-2 block text-xs leading-5 text-slate-500"
-        >
-          Minimum donation: ₦100.
-        </span>
-      </label>
+    <form
+      onSubmit={submit}
+      onChange={(event) => {
+        const form = event.currentTarget;
+        setValid(form.matches(':valid') && readDonation(form).success);
+        setError('');
+      }}
+      aria-busy={busy}
+      className="donation-form space-y-4"
+    >
+      <div>
+        <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-2">
+          <label htmlFor="donation-amount" className="text-sm font-bold">
+            Donation amount
+          </label>
+          <span id="donation-amount-help" className="text-xs text-slate-600">
+            Minimum ₦100
+          </span>
+        </div>
+        <div className="relative">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-2xl font-bold"
+          >
+            ₦
+          </span>
+          <input
+            id="donation-amount"
+            className="field"
+            name="amount"
+            type="number"
+            inputMode="numeric"
+            min="100"
+            max="100000000"
+            step="1"
+            required
+            placeholder="0"
+            aria-describedby="donation-amount-help donation-currency"
+          />
+          <span
+            id="donation-currency"
+            className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-xs font-bold tracking-wider text-slate-500"
+          >
+            NGN
+          </span>
+        </div>
+      </div>
       <label className="block">
         <span className="field-label">What would you like to support?</span>
-        <select
-          className="field"
-          name="purpose"
-          value={purpose}
-          onChange={(event) => setPurpose(event.target.value)}
-        >
-          {donationPurposes.map((item) => (
-            <option key={item.value} value={item.value}>
-              {item.label}
-            </option>
-          ))}
-        </select>
+        <span className="relative block">
+          <select
+            className="field appearance-none"
+            name="purpose"
+            value={purpose}
+            onChange={(event) => setPurpose(event.target.value)}
+          >
+            {donationPurposes.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            size={18}
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
+          />
+        </span>
       </label>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label>
-          <span className="field-label">Full name *</span>
+      <fieldset className="grid gap-4 border-t border-slate-200 pt-4 sm:grid-cols-2">
+        <legend className="sr-only">Your details</legend>
+        <label className="sm:col-span-2">
+          <span className="field-label">Full name</span>
           <input
             className="field"
             name="name"
@@ -98,7 +146,7 @@ export function DonationForm({
           />
         </label>
         <label>
-          <span className="field-label">Email *</span>
+          <span className="field-label">Email address</span>
           <input
             className="field"
             name="email"
@@ -108,24 +156,26 @@ export function DonationForm({
             maxLength={254}
           />
         </label>
-      </div>
-      <label className="block">
-        <span className="field-label">Phone (optional)</span>
-        <input
-          className="field"
-          name="phone"
-          autoComplete="tel"
-          type="tel"
-          maxLength={30}
-        />
-      </label>
+        <label>
+          <span className="field-label">
+            Phone <span className="font-normal text-slate-500">(optional)</span>
+          </span>
+          <input
+            className="field"
+            name="phone"
+            autoComplete="tel"
+            type="tel"
+            maxLength={30}
+          />
+        </label>
+      </fieldset>
       <label className="flex items-start gap-3 text-sm leading-6">
         <input
           required
           name="acceptTerms"
           type="checkbox"
           value="yes"
-          className="mt-1.5"
+          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-navy"
         />
         <span>
           I agree to the{' '}
@@ -155,11 +205,35 @@ export function DonationForm({
           {error}
         </p>
       )}
-      <button disabled={busy} type="submit" className="btn btn-gold w-full">
-        {busy ? 'Connecting to Paystack…' : 'Pay with Paystack'}
+      <button
+        disabled={busy || !valid}
+        type="submit"
+        className="btn btn-gold w-full"
+      >
+        {busy ? (
+          <>
+            <LoaderCircle
+              size={18}
+              aria-hidden="true"
+              className="motion-safe:animate-spin"
+            />{' '}
+            Connecting to Paystack…
+          </>
+        ) : (
+          <>
+            Pay with Paystack <ArrowRight size={18} aria-hidden="true" />
+          </>
+        )}
       </button>
-      <p className="text-center text-xs leading-5 text-slate-500">
-        You’ll complete your payment securely on Paystack.
+      <p className="flex items-center justify-center gap-1.5 text-center text-xs leading-5 text-slate-600">
+        {valid ? (
+          <>
+            <LockKeyhole size={14} aria-hidden="true" /> Secure checkout by
+            Paystack
+          </>
+        ) : (
+          'Enter a whole naira amount, your name and a valid email, then accept the terms.'
+        )}
       </p>
     </form>
   );

@@ -611,3 +611,60 @@ textarea.field {
     animation: dialog-in 0.22s var(--ease-out) both;
   }
 }
+
+.support-dialog[data-donation] {
+  max-width: 580px;
+  border: 0;
+  scroll-padding-top: 110px;
+}
+.support-dialog[data-donation] .support-dialog-header {
+  align-items: center;
+  background: linear-gradient(115deg, #01154a, #103579);
+  color: white;
+  border: 0;
+  padding-block: 18px;
+}
+.support-dialog[data-donation] .eyebrow {
+  color: var(--color-gold);
+}
+.support-dialog[data-donation] .support-dialog-body {
+  padding-block: 18px max(18px, env(safe-area-inset-bottom));
+}
+.donation-form .field-label {
+  margin-bottom: 6px;
+}
+.donation-form .field {
+  /* Keep editable text above iOS Safari's focus zoom threshold. */
+  font-size: max(17px, 1rem);
+  padding-block: 10px;
+  border-radius: 12px;
+}
+.donation-form select.field {
+  padding-right: 36px;
+}
+.donation-form input[name='amount'] {
+  appearance: textfield;
+  padding: 10px 56px 10px 42px;
+  background: var(--color-cream);
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.donation-form input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.donation-form .btn {
+  min-height: 52px;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+.donation-form .btn:disabled {
+  cursor: not-allowed;
+  background: #e2e8f0;
+  color: #475569;
+  box-shadow: none;
+  transform: none;
+}
+.donation-form[aria-busy='true'] .btn:disabled {
+  cursor: progress;
+}

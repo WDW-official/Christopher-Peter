@@ -130,6 +130,7 @@ export function SupportModalProvider({
     }
   }, [request]);
   const presentation = request ? presentations[request.kind] : null;
+  const isDonation = request?.kind === 'donate' || request?.kind === 'sponsor';
   const Icon = presentation?.icon || Heart;
   return (
     <SupportContext.Provider value={{ openSupport }}>
@@ -137,6 +138,7 @@ export function SupportModalProvider({
       <dialog
         ref={dialog}
         className="support-dialog"
+        data-donation={isDonation || undefined}
         aria-labelledby="support-modal-title"
         aria-describedby="support-modal-description"
         onCancel={(event) => {
@@ -176,11 +178,15 @@ export function SupportModalProvider({
           <>
             <div className="support-dialog-header">
               <div className="flex items-start gap-3">
-                <span className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold/20 text-navy">
+                <span
+                  className={`flex size-11 shrink-0 items-center justify-center text-navy ${isDonation ? 'rounded-full bg-gold' : 'mt-1 rounded-xl bg-gold/20'}`}
+                >
                   <Icon size={22} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="eyebrow text-leaf">Get involved</p>
+                  <p className="eyebrow text-leaf">
+                    {isDonation ? 'One-time gift' : 'Get involved'}
+                  </p>
                   <h2
                     ref={heading}
                     tabIndex={-1}
@@ -194,7 +200,7 @@ export function SupportModalProvider({
               <button
                 type="button"
                 onClick={closeSupport}
-                className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-navy"
+                className={`flex size-11 shrink-0 cursor-pointer items-center justify-center ${isDonation ? 'rounded-full bg-white/10 text-white hover:bg-white/20' : 'rounded-xl border border-slate-200 bg-white text-navy'}`}
                 aria-label="Close form"
               >
                 <X size={21} />
@@ -203,11 +209,15 @@ export function SupportModalProvider({
             <div className="support-dialog-body">
               <p
                 id="support-modal-description"
-                className="mb-6 text-sm leading-7 text-slate-600"
+                className={
+                  isDonation
+                    ? 'mb-4 text-sm leading-5 text-slate-600'
+                    : 'mb-6 text-sm leading-7 text-slate-600'
+                }
               >
                 {presentation.description}
               </p>
-              {request.kind === 'donate' || request.kind === 'sponsor' ? (
+              {isDonation ? (
                 <DonationForm
                   onNavigate={closeSupport}
                   key={request.id}

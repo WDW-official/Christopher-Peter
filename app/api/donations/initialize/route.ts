@@ -1,23 +1,12 @@
 import { NextResponse } from 'next/server';
-import { z } from 'zod';
 import { randomUUID } from 'node:crypto';
 import { prepareDonationIndexes } from '@/lib/mongodb';
-import { donationPurposes } from '@/lib/site';
+import { donationSchema } from '@/lib/donation';
 import { paystackRequest } from '@/lib/paystack';
-const purposes = donationPurposes.map((p) => p.value);
-const schema = z.object({
-  name: z.string().trim().min(2).max(120),
-  email: z.email().max(254),
-  phone: z.string().max(30).optional(),
-  amount: z.number().int().min(100).max(100000000),
-  frequency: z.literal('one-time').default('one-time'),
-  purpose: z.string().refine((v) => purposes.includes(v)),
-  acceptTerms: z.literal('yes'),
-});
 export async function POST(request: Request) {
   try {
     const raw = await request.json();
-    const result = schema.safeParse(raw);
+    const result = donationSchema.safeParse(raw);
     if (!result.success)
       return NextResponse.json(
         { error: 'Please check your donation details.' },
