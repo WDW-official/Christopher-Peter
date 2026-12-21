@@ -10,7 +10,7 @@ export default function Page() {
             Approved privacy notice required
           </h2>
           <p className="mt-4 leading-7">
-            The Foundation must supply an approved privacy policy before the
+            The Foundation  must supply an approved privacy policy before the
             public website is launched. This implementation stores contact
             messages and donation references in MongoDB. Paystack processes
             payment details through its hosted checkout. This placeholder is not
