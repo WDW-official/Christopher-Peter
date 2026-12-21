@@ -1,3 +1,4 @@
+import { siteOrigin } from '@/lib/site-url';
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { prepareDonationIndexes } from '@/lib/mongodb';
@@ -36,8 +37,7 @@ export async function POST(request: Request) {
       status: 'initialized',
       createdAt: new Date(),
     });
-    const base =
-      process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+    const base = siteOrigin(new URL(request.url).origin);
     const payment = await paystackRequest<{
       authorization_url: string;
       reference: string;

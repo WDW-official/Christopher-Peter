@@ -1,3 +1,4 @@
+import { siteOrigin } from '@/lib/site-url';
 import { Suspense } from 'react';
 import { SupportModalProvider } from '@/components/SupportModal';
 import { SupportQuery } from '@/components/SupportQuery';
@@ -8,9 +9,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { siteDescription, siteName } from '@/lib/site';
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-  ),
+  metadataBase: new URL(siteOrigin()),
   title: {
     default: 'Christopher Peter Jen Initiative | Skills and Empowerment',
     template: '%s | Christopher Peter Jen Initiative',
