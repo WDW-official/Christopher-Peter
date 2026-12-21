@@ -11,9 +11,44 @@ import { donationSchema } from '@/lib/donation';
 import { donationPurposes } from '@/lib/site';
 import { validPurpose } from '@/lib/support';
 
+const naira = new Intl.NumberFormat('en-NG');
+const wholeNaira = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/;
+
+function formatAmount(event: React.ChangeEvent<HTMLInputElement>) {
+  const input = event.currentTarget;
+  const { value, selectionStart } = input;
+  const digits = value.replaceAll(',', '');
+  if (!/^\d{1,9}$/.test(digits) || selectionStart === null) return;
+
+  // Only accept pasted separators in groups of three.
+  const edit = event.nativeEvent as InputEvent;
+  if (edit.inputType === 'insertFromPaste' && !wholeNaira.test(value)) return;
+  const formatted = naira.format(Number(digits));
+  if (formatted === value) return;
+
+  // Keep the caret beside the same digits when editing in the middle.
+  const trailing = value.slice(selectionStart).replaceAll(',', '').length;
+  let caret = formatted.length;
+  for (let remaining = trailing; remaining && caret > 0;) {
+    if (formatted[--caret] !== ',') remaining--;
+  }
+  if (
+    edit.inputType === 'deleteContentBackward' &&
+    formatted[caret - 1] === ','
+  ) {
+    caret--;
+  }
+  input.value = formatted;
+  input.setSelectionRange(caret, caret);
+}
+
 function readDonation(form: HTMLFormElement) {
   const fields = Object.fromEntries(new FormData(form));
-  return donationSchema.safeParse({ ...fields, amount: Number(fields.amount) });
+  const value = String(fields.amount);
+  const amount = wholeNaira.test(value)
+    ? Number(value.replaceAll(',', ''))
+    : NaN;
+  return donationSchema.safeParse({ ...fields, amount });
 }
 
 type Props = {
@@ -93,11 +128,9 @@ export function DonationForm({
             id="donation-amount"
             className="field"
             name="amount"
-            type="number"
+            type="text"
             inputMode="numeric"
-            min="100"
-            max="100000000"
-            step="1"
+            onChange={formatAmount}
             required
             placeholder="0"
             aria-describedby="donation-amount-help donation-currency"
